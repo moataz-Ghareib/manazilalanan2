@@ -346,10 +346,10 @@
   });
 
   /* ------------------------------------------------------- booking form */
-  const form = $("[data-booking]");
-  if (form) {
+  // Several forms may share this: the full booking form, and a quick "leave your number" one.
+  $$("[data-booking]").forEach((form) => {
     const preset = new URLSearchParams(location.search).get("unit");
-    if (preset && UNITS[preset]) form.elements.unit.value = preset;
+    if (preset && UNITS[preset] && form.elements.unit) form.elements.unit.value = preset;
     const error = $("[data-error]", form);
     const showError = (msg, name) => {
       error.textContent = msg;
@@ -364,20 +364,23 @@
       const u = UNITS[String(d.get("unit"))];
       const finance = String(d.get("finance") || "");
       const time = String(d.get("time") || "").trim();
-      if (name.length < 2) return showError("اكتب اسمك.", "name");
+      const quick = !form.elements.name;
+      if (!quick && name.length < 2) return showError("اكتب اسمك.", "name");
       if (!/^(\+?966|0)?5\d{8}$/.test(phone)) return showError("اكتب رقم جوال سعودي صحيح، مثل 05xxxxxxxx.", "phone");
       error.hidden = true;
       const lines = [
-        "السلام عليكم، أرغب في الحجز في مشروع 117 بحي الروضة.",
-        `الاسم: ${name}`,
+        quick
+          ? "السلام عليكم، أبغى تتواصلون معي بخصوص مشروع 117 بحي الروضة."
+          : "السلام عليكم، أرغب في الحجز في مشروع 117 بحي الروضة.",
+        name && `الاسم: ${name}`,
         `الجوال: ${phone}`,
-        u ? `الشقة: ${u.name} (${fmt(u.price)} ر.س.)` : "الشقة: لم أحدد بعد",
+        !quick && (u ? `الشقة: ${u.name} (${fmt(u.price)} ر.س.)` : "الشقة: لم أحدد بعد"),
         finance && `طريقة الشراء: ${finance}`,
         time && `الوقت المناسب للمعاينة: ${time}`,
       ].filter(Boolean);
       window.open(waUrl(lines.join("\n")), "_blank", "noopener");
     });
-  }
+  });
 
   const year = $("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
