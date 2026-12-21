@@ -609,3 +609,38 @@ a.contact-tile:hover {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------ hero slider */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1400ms var(--ease-calm);
+}
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { transform: scale(1.08); transition: transform 7000ms linear; }
+.hero-slide.is-active img { transform: scale(1); }
+.slider-bar {
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-bone) 25%, transparent);
+}
+.slider-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-bone);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.slider-dot[aria-current="true"] .slider-bar > span { transform: scaleX(1); }
+[data-slider-playing] .slider-dot[aria-current="true"] .slider-bar > span {
+  animation: slide-progress var(--slide-ms, 6000ms) linear both;
+}
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition-duration: 1ms; }
+  .hero-slide img, .hero-slide.is-active img { transform: none; transition: none; }
+}

@@ -13,7 +13,7 @@
     <meta property="og:locale" content="ar_SA" />
     <meta property="og:title" content="مشروع 117 | شقق للتمليك في حي الروضة، جدة" />
     <meta property="og:description" content="بدون دفعة أولى. 5 نماذج من 82 إلى 183 م²، تبدأ من 539,000 ر.س." />
-    <meta property="og:image" content="/assets/video/hero-towers-wide.webp" />
+    <meta property="og:image" content="/assets/img/slides/facade.webp" />
     <link rel="icon" href="/assets/img/logo-ink.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,8 +21,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Readex+Pro:wght@200;300&display=swap"
     />
-    <link rel="preload" as="image" href="/assets/video/hero-towers-wide.webp" media="(min-aspect-ratio: 4/5)" />
-    <link rel="preload" as="image" href="/assets/video/hero-towers-tall.webp" media="(max-aspect-ratio: 4/5)" />
+    <link rel="preload" as="image" href="/assets/img/slides/facade.webp" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <script>
       document.documentElement.classList.add("js");
@@ -89,23 +88,25 @@
     <main id="top">
       <!-- Hero -->
       <section class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night text-bone">
-        <picture>
-          <source media="(max-aspect-ratio: 4/5)" srcset="/assets/video/hero-towers-tall.webp" />
-          <img src="/assets/video/hero-towers-wide.webp" alt="" class="absolute inset-0 -z-20 size-full object-cover" fetchpriority="high" />
-        </picture>
-        <video
-          data-hero-video
-          class="absolute inset-0 -z-20 size-full object-cover"
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-hidden="true"
-        ></video>
+        <!-- Slider: illustrative images until the project's own photos arrive -->
+        <div data-slider class="absolute inset-0 -z-20" aria-roledescription="carousel" aria-label="صور توضيحية للمشروع">
+          <figure data-slide class="hero-slide is-active" aria-roledescription="slide" aria-label="1 من 4: واجهة المبنى">
+            <img src="/assets/img/slides/facade.webp" alt="واجهة المبنى (صورة توضيحية)" class="size-full object-cover object-[30%_center]" fetchpriority="high" />
+          </figure>
+          <figure data-slide class="hero-slide" aria-roledescription="slide" aria-label="2 من 4: صالة المعيشة" aria-hidden="true">
+            <img src="/assets/img/slides/living.webp" alt="صالة المعيشة (صورة توضيحية)" class="size-full object-cover " loading="lazy" />
+          </figure>
+          <figure data-slide class="hero-slide" aria-roledescription="slide" aria-label="3 من 4: مساحات مشرقة" aria-hidden="true">
+            <img src="/assets/img/slides/bright.webp" alt="مساحات مشرقة (صورة توضيحية)" class="size-full object-cover " loading="lazy" />
+          </figure>
+          <figure data-slide class="hero-slide" aria-roledescription="slide" aria-label="4 من 4: المعيشة والطعام" aria-hidden="true">
+            <img src="/assets/img/slides/dining.webp" alt="المعيشة والطعام (صورة توضيحية)" class="size-full object-cover " loading="lazy" />
+          </figure>
+        </div>
         <div class="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/20"></div>
         <div class="absolute inset-0 -z-10 bg-linear-to-l from-night/70 via-transparent to-transparent"></div>
 
-        <div class="shell pt-32 pb-10 sm:pb-14">
+        <div class="shell pt-28 pb-40 sm:pt-32 sm:pb-28">
           <p class="eyebrow animate-rise text-bronze-light">مشروع 117 · حي الروضة، جدة</p>
           <h1 class="mt-5 max-w-4xl animate-rise font-display text-display-xl font-light [animation-delay:120ms]">
             شقتك في حي الروضة،<br />بدون دفعة أولى.
@@ -142,17 +143,29 @@
           </dl>
         </div>
 
-        <button
-          type="button"
-          data-video-toggle
-          hidden
-          aria-pressed="false"
-          aria-label="إيقاف الفيديو"
-          class="absolute bottom-6 left-(--spacing-gutter) grid size-10 place-items-center rounded-full border border-bone/25 text-bone/80 transition hover:border-bone hover:text-bone"
-        >
-          <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
-          <svg data-icon-play hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-        </button>
+        <div class="absolute inset-x-0 bottom-0 z-10">
+          <div class="shell flex items-center gap-4 pb-24 sm:pb-6">
+            <ol class="flex flex-1 gap-2" aria-label="اختر صورة">
+              <li class="flex-1"><button type="button" data-slide-to="0" class="slider-dot group block w-full pt-3 text-start" aria-label="واجهة المبنى" aria-current="true"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">واجهة المبنى</span></button></li>
+              <li class="flex-1"><button type="button" data-slide-to="1" class="slider-dot group block w-full pt-3 text-start" aria-label="صالة المعيشة"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">صالة المعيشة</span></button></li>
+              <li class="flex-1"><button type="button" data-slide-to="2" class="slider-dot group block w-full pt-3 text-start" aria-label="مساحات مشرقة"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">مساحات مشرقة</span></button></li>
+              <li class="flex-1"><button type="button" data-slide-to="3" class="slider-dot group block w-full pt-3 text-start" aria-label="المعيشة والطعام"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">المعيشة والطعام</span></button></li>
+            </ol>
+            <span class="hidden text-xs text-bone/50 md:inline">صور توضيحية</span>
+            <div class="flex gap-2">
+              <button type="button" data-slide-prev class="grid size-10 place-items-center rounded-full border border-bone/25 text-bone/80 transition hover:border-bone hover:text-bone" aria-label="الصورة السابقة">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </button>
+              <button type="button" data-slide-next class="grid size-10 place-items-center rounded-full border border-bone/25 text-bone/80 transition hover:border-bone hover:text-bone" aria-label="الصورة التالية">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+              </button>
+              <button type="button" data-slide-pause aria-pressed="false" class="grid size-10 place-items-center rounded-full border border-bone/25 text-bone/80 transition hover:border-bone hover:text-bone" aria-label="إيقاف العرض">
+                <svg data-icon-pause width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+                <svg data-icon-play hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Intro -->

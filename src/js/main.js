@@ -148,6 +148,70 @@
     }
   }
 
+  /* ---------------------------------------------------------- hero slider */
+  const slider = $("[data-slider]");
+  if (slider) {
+    const hero = slider.closest("section");
+    const slides = $$("[data-slide]", slider);
+    const dots = $$("[data-slide-to]", hero);
+    const pauseBtn = $("[data-slide-pause]", hero);
+    const MS = 6000;
+    let index = 0;
+    let timer = 0;
+    let playing = !reduceMotion;
+    let visible = true;
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const run = playing && visible && !document.hidden;
+      hero.toggleAttribute("data-slider-playing", run);
+      if (run) timer = setTimeout(() => go(index + 1), MS);
+    };
+    const go = (i) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        s.classList.toggle("is-active", n === index);
+        s.toggleAttribute("aria-hidden", n !== index);
+      });
+      dots.forEach((d, n) => (n === index ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      schedule();
+    };
+    hero.style.setProperty("--slide-ms", `${MS}ms`);
+
+    dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.slideTo))));
+    $("[data-slide-next]", hero)?.addEventListener("click", () => go(index + 1));
+    $("[data-slide-prev]", hero)?.addEventListener("click", () => go(index - 1));
+    const setPlaying = (on) => {
+      playing = on;
+      pauseBtn.setAttribute("aria-pressed", String(!on));
+      pauseBtn.setAttribute("aria-label", on ? "إيقاف العرض" : "تشغيل العرض");
+      $("[data-icon-pause]", pauseBtn).hidden = !on;
+      $("[data-icon-play]", pauseBtn).hidden = on;
+      schedule();
+    };
+    pauseBtn?.addEventListener("click", () => setPlaying(!playing));
+    if (pauseBtn) setPlaying(playing);
+
+    // Swipe on touch screens (right-to-left page: swiping left shows the previous image).
+    let startX = null;
+    hero.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+    hero.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) go(index + (dx > 0 ? 1 : -1));
+    });
+
+    document.addEventListener("visibilitychange", schedule);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        schedule();
+      }).observe(hero);
+    }
+    go(0);
+  }
+
   /* ---------------------------------------------------------- floor plan */
   const panel = $("[data-unit-panel]");
   const unitButtons = $$("[data-unit]");
