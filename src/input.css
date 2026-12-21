@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@source "../../public/project-117/*.html";
+@source "../../public/project-117/assets/js/*.js";
+
+/* Same tokens as the main site (app/globals.css): warm black, ivory, one bronze accent. */
+@theme {
+  --color-night: #0d0c0b;
+  --color-night-2: #161411;
+  --color-night-3: #211d18;
+  --color-bone: #efe8dc;
+  --color-ivory: #f4efe6;
+  --color-ivory-2: #ebe4d7;
+  --color-paper: #fbf8f2;
+  --color-ink: #1a1917;
+  --color-stone: #8f887c;
+  --color-stone-ink: #6b645a;
+  --color-bronze: #b08559;
+  --color-bronze-deep: #7d5c3a;
+  --color-bronze-light: #d2ae85;
+
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-xl: clamp(2.5rem, 1.3rem + 5.2vw, 6rem);
+  --text-display-xl--line-height: 1.08;
+  --text-display-lg: clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
+  --text-display-lg--line-height: 1.12;
+  --text-display-md: clamp(1.6rem, 1.15rem + 1.9vw, 2.75rem);
+  --text-display-md--line-height: 1.2;
+
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
+  --container-site: 80rem;
+  --radius-card: 1.25rem;
+
+  --animate-rise: rise 1000ms var(--ease-calm) backwards;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink;
+    line-height: 1.85;
+  }
+  /* Arabic: never letter-space (it breaks joined letters). */
+  * {
+    letter-spacing: 0 !important;
+  }
+  ::selection {
+    @apply bg-bronze text-bone;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-bronze;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-(--container-site) px-(--spacing-gutter);
+}
+
+@utility eyebrow {
+  @apply flex items-center gap-3 text-sm text-bronze-deep;
+  &::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+}
+
+/* Framed card, as on the main site: hairline border that warms to bronze on hover. */
+@utility card {
+  @apply rounded-card border border-ink/10 bg-paper transition duration-500 ease-(--ease-calm);
+  &:hover {
+    @apply border-bronze/50;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition duration-300 ease-(--ease-calm) active:scale-[0.98];
+}
+
+/* Scroll reveal: JS adds .is-in. Without JS everything stays visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 900ms var(--ease-calm),
+    transform 900ms var(--ease-calm);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floor plan: units light up when chosen. */
+.plan-unit rect,
+.plan-unit path {
+  transition:
+    fill 500ms var(--ease-calm),
+    stroke 500ms var(--ease-calm);
+}
+.plan-unit {
+  cursor: pointer;
+  outline: none;
+}
+.plan-unit:hover rect,
+.plan-unit:hover path {
+  fill: rgb(176 133 89 / 0.16);
+}
+.plan-unit[aria-pressed="true"] rect,
+.plan-unit[aria-pressed="true"] path {
+  fill: rgb(176 133 89 / 0.3);
+  stroke: #d2ae85;
+}
+.plan-unit:focus-visible rect,
+.plan-unit:focus-visible path {
+  stroke: #efe8dc;
+  stroke-width: 3;
+}
+.unit-panel.is-swapping {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+.unit-panel {
+  transition:
+    opacity 400ms var(--ease-calm),
+    transform 400ms var(--ease-calm);
+}
