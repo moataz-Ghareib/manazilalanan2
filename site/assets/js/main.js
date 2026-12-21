@@ -266,6 +266,33 @@
   levelTabs.forEach((t) => t.addEventListener("click", () => selectUnit(t.dataset.level === "roof" ? "R" : "A")));
   if (panel) selectUnit("A", false);
 
+  /* ---------------------------------------------------------- model tabs */
+  $$("[data-models]").forEach((root) => {
+    const tabs = $$("[data-model-tab]", root);
+    const panels = $$("[data-model-panel]", root);
+    if (!tabs.length) return;
+    const show = (id, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.modelTab === id;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => (p.hidden = p.dataset.modelPanel !== id));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t.dataset.modelTab));
+      t.addEventListener("keydown", (e) => {
+        // RTL: the left arrow moves to the next tab.
+        const step = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        show(tabs[(i + step + tabs.length) % tabs.length].dataset.modelTab, true);
+      });
+    });
+    show(tabs[0].dataset.modelTab);
+  });
+
   /* -------------------------------------------------------- WhatsApp links */
   $$("[data-wa-unit]").forEach((a) => {
     const u = UNITS[a.dataset.waUnit];
