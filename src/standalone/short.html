@@ -509,24 +509,18 @@
                 افتح الموقع في خرائط Google
               </a>
             </div>
-            <!-- A drawn map: streets and a pin, no third-party embed. -->
-            <a href="https://maps.app.goo.gl/q1rRXYwJyoV8cQ7X6" target="_blank" rel="noopener" aria-label="موقع المشروع على الخريطة" class="relative block min-h-72 overflow-hidden bg-night">
-              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" aria-hidden="true">
-                <g stroke="#efe8dc" stroke-opacity="0.08" stroke-width="1">
-                  <path d="M0 40H400M0 90H400M0 150H400M0 210H400M0 260H400M50 0V300M120 0V300M200 0V300M270 0V300M340 0V300" />
-                </g>
-                <g stroke="#efe8dc" stroke-opacity="0.22" stroke-width="7" fill="none" stroke-linecap="round">
-                  <path d="M-20 120 C 120 130, 260 90, 420 110" />
-                  <path d="M230 -20 C 220 100, 250 200, 230 320" />
-                </g>
-                <circle cx="205" cy="150" r="40" fill="#b08559" fill-opacity="0.15">
-                  <animate attributeName="r" values="18;46;18" dur="3.6s" repeatCount="indefinite" />
-                  <animate attributeName="fill-opacity" values="0.3;0;0.3" dur="3.6s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="205" cy="150" r="9" fill="#d2ae85" stroke="#0d0c0b" stroke-width="3" />
-              </svg>
-              <span class="absolute right-5 bottom-5 rounded-full bg-bone px-4 py-1.5 text-sm text-ink">مشروع 117</span>
-            </a>
+            <!-- Google map of the project's exact location (from the brochure and the shared link) -->
+            <div class="relative min-h-80 overflow-hidden bg-night lg:min-h-full">
+              <iframe
+                src="https://maps.google.com/maps?q=21.5721111,39.1615833&amp;z=16&amp;hl=ar&amp;output=embed"
+                title="موقع مشروع 117 على خرائط Google"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                class="absolute inset-0 size-full border-0"
+              ></iframe>
+              <a href="https://maps.app.goo.gl/q1rRXYwJyoV8cQ7X6" target="_blank" rel="noopener" class="absolute right-4 bottom-4 rounded-full bg-night px-4 py-2 text-sm text-bone shadow-lg transition hover:bg-night-3">مشروع 117 · الاتجاهات</a>
+            </div>
           </div>
         </div>
       </section>
