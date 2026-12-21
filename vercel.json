@@ -9,7 +9,34 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:locale(ar|en)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(ar|en)/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/project-117",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/project-117/:path*",
+      "destination": "/:path*",
+      "permanent": false
     }
   ]
 }
