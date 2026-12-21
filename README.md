@@ -1,24 +1,42 @@
-# Landing page — project 117
+# مشروع 117 · منازل العنان
 
-The pages are served by the main site from `public/project-117/`:
+موقع مشروع 117 (حي الروضة، جدة): HTML + Tailwind + JavaScript، بدون Next.js.
 
-- `/project-117` → full version (`index.html`)
-- `/project-117/short` → short version (`short.html`)
+| الرابط | الصفحة |
+|---|---|
+| `/` | الرئيسية |
+| `/units` | الشقق والمقارنة |
+| `/units/a` `/units/b` `/units/c` `/units/d` `/units/roof` | صفحة لكل شقة |
+| `/financing` | التمويل وحاسبة القسط |
+| `/location` | الموقع |
+| `/about` | عن الشركة |
+| `/contact` | احجز معاينة |
+| `/short` | النسخة المختصرة (صفحة واحدة) |
 
-They use the site's own images and videos (`/images`, `/videos`).
-
-Preview locally (like Vercel): `npm run preview`, then open http://localhost:4117/project-117.
-Do not open the files in `src/` directly (they are templates), and Live Server will not find
-`/images`, `/videos` or `/project-117/assets`.
-
-This folder holds the source. After changing classes in the HTML or the
-styles in `src/input.css`, rebuild the CSS and commit it:
+## التشغيل محليًا
 
 ```bash
-cd landing-manazill
 npm install
-npm run build   # writes public/project-117/assets/css/styles.css
+npm run build     # يبني الصفحات في site/
+npm run preview   # http://localhost:4117
 ```
 
-The unit data (prices, areas) is in the HTML cards and in `UNITS` at the top of
-`public/project-117/assets/js/main.js`: change both.
+لا تفتح ملفات `src/` مباشرة: هي قوالب. ولا تستخدم Live Server على المجلد كله.
+
+## تعديل المحتوى
+
+- الأسعار والمساحات وبيانات التواصل: `src/data.json`
+- الصفحات: `src/pages/` والنسخة المختصرة `src/standalone/short.html`
+- الهيدر والفوتر: `src/layout.html`، وصفحة الشقة: `src/unit.html`
+- التصميم: `src/input.css`، والحركة: `src/js/main.js`
+
+بعد أي تعديل: `npm run build`.
+
+## النشر على Vercel
+
+الإعدادات في `vercel.json` (يبني تلقائيًا وينشر مجلد `site`). كل رفع على `main` يُنشر تلقائيًا.
+
+## قبل الإطلاق
+
+- رقم ترخيص الإعلان: مكانه في الفوتر (`src/layout.html`).
+- عند ربط دومين: ضع رابطه في `siteUrl` داخل `src/data.json`.

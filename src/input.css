@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../public/project-117/**/*.html";
+@source "../site/**/*.html";
 @source "./js/*.js";
 
 /* Same tokens as the main site (app/globals.css): warm black, ivory, one bronze accent. */

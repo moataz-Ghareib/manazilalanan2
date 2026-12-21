@@ -125,7 +125,7 @@
     const skip = reduceMotion || (conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
     const start = () => {
       const tall = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
-      video.src = tall ? "/videos/hero-towers-tall.mp4" : "/videos/hero-towers-wide.mp4";
+      video.src = tall ? "/assets/video/hero-towers-tall.mp4" : "/assets/video/hero-towers-wide.mp4";
       video.play().then(() => videoBtn && (videoBtn.hidden = false), () => {});
     };
     if (!skip) {

@@ -3,8 +3,8 @@
   "private": true,
   "description": "Landing page: Manazil Al Anan, project 117 (Al Rawdah, Jeddah)",
   "scripts": {
-    "build": "node build.mjs && tailwindcss -i ./src/input.css -o ../public/project-117/assets/css/styles.css --minify",
-    "dev": "node build.mjs && tailwindcss -i ./src/input.css -o ../public/project-117/assets/css/styles.css --watch",
+    "build": "node build.mjs && tailwindcss -i ./src/input.css -o ./site/assets/css/styles.css --minify",
+    "dev": "node build.mjs && tailwindcss -i ./src/input.css -o ./site/assets/css/styles.css --watch",
     "preview": "node preview.mjs"
   },
   "devDependencies": {

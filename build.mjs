@@ -1,4 +1,4 @@
-// Builds the project 117 landing site into ../public/project-117.
+// Builds the project 117 site into ./site (the folder Vercel serves).
 // Pages: src/pages/*.html (first line: <!--{json meta}-->), one page per unit from the data,
 // standalone pages from src/standalone copied as they are. No dependencies.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, "src");
-const OUT = join(HERE, "..", "public", "project-117");
+const OUT = join(HERE, "site");
 const data = JSON.parse(readFileSync(join(SRC, "data.json"), "utf8"));
 const B = data.base;
 
@@ -246,7 +246,7 @@ function render(meta, body) {
   const vars = {
     title: esc(meta.title),
     description: esc(meta.description),
-    canonical: `${data.site}${B}${meta.path ?? ""}`,
+    canonical: data.siteUrl ? `<link rel="canonical" href="${data.siteUrl}${meta.path || "/"}" />` : "",
     nav,
     mobileNav,
     hero: pageHero(meta.hero),
@@ -258,7 +258,9 @@ function render(meta, body) {
     office: data.office,
     map: data.map,
     base: B,
-    site: data.site,
+    home: B || "/",
+    site: data.mainSite,
+    ogImage: `${data.siteUrl}/assets/video/hero-towers-wide.webp`,
     minPrice: fmt(minPrice),
   };
   return fill(layout, { ...vars, content: fill(body, vars) });
@@ -304,6 +306,7 @@ data.units.forEach((u, i) => {
     wa: wa(unitMsg(u)),
     others: C.unitCards(u.id),
     calculator: C.calculator(u.id),
+    home: B || "/",
     prevUrl: unitUrl(prev),
     prevName: prev.name,
     nextUrl: unitUrl(next),
@@ -321,7 +324,7 @@ data.units.forEach((u, i) => {
 });
 
 for (const file of readdirSync(join(SRC, "standalone"))) {
-  writeFileSync(join(OUT, file), fill(readFileSync(join(SRC, "standalone", file), "utf8"), { base: B, waGeneral: wa(generalMsg) }));
+  writeFileSync(join(OUT, file), fill(readFileSync(join(SRC, "standalone", file), "utf8"), { base: B, home: B || "/", waGeneral: wa(generalMsg) }));
   count++;
 }
 
