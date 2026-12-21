@@ -4,7 +4,8 @@
   "description": "Landing page: Manazil Al Anan, project 117 (Al Rawdah, Jeddah)",
   "scripts": {
     "build": "node build.mjs && tailwindcss -i ./src/input.css -o ../public/project-117/assets/css/styles.css --minify",
-    "dev": "node build.mjs && tailwindcss -i ./src/input.css -o ../public/project-117/assets/css/styles.css --watch"
+    "dev": "node build.mjs && tailwindcss -i ./src/input.css -o ../public/project-117/assets/css/styles.css --watch",
+    "preview": "node preview.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.3",

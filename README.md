@@ -7,7 +7,11 @@ The pages are served by the main site from `public/project-117/`:
 
 They use the site's own images and videos (`/images`, `/videos`).
 
-This folder holds only the Tailwind source. After changing classes in the HTML or the
+Preview locally (like Vercel): `npm run preview`, then open http://localhost:4117/project-117.
+Do not open the files in `src/` directly (they are templates), and Live Server will not find
+`/images`, `/videos` or `/project-117/assets`.
+
+This folder holds the source. After changing classes in the HTML or the
 styles in `src/input.css`, rebuild the CSS and commit it:
 
 ```bash
