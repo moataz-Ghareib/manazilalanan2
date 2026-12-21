@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@source "../../public/project-117/*.html";
-@source "../../public/project-117/assets/js/*.js";
+@source "../../public/project-117/**/*.html";
+@source "./js/*.js";
 
 /* Same tokens as the main site (app/globals.css): warm black, ivory, one bronze accent. */
 @theme {
@@ -22,33 +22,70 @@
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
 
   --text-display-xl: clamp(2.5rem, 1.3rem + 5.2vw, 6rem);
-  --text-display-xl--line-height: 1.08;
+  --text-display-xl--line-height: 1.12;
   --text-display-lg: clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
-  --text-display-lg--line-height: 1.12;
+  --text-display-lg--line-height: 1.18;
   --text-display-md: clamp(1.6rem, 1.15rem + 1.9vw, 2.75rem);
-  --text-display-md--line-height: 1.2;
+  --text-display-md--line-height: 1.25;
 
   --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-calm: cubic-bezier(0.7, 0, 0.84, 0);
   --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
   --spacing-gutter: clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
   --container-site: 80rem;
   --radius-card: 1.25rem;
 
-  --animate-rise: rise 1000ms var(--ease-calm) backwards;
+  --animate-rise: rise 1100ms var(--ease-calm) backwards;
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(1rem);
+      transform: translateY(1.25rem);
     }
   }
 }
 
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes shine {
+  to {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* ------------------------------------------------------------------ base */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-ivory font-sans text-ink;
@@ -67,23 +104,29 @@
   summary::-webkit-details-marker {
     display: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 1ms !important;
-      transition-duration: 1ms !important;
-    }
-  }
 }
 
+/* Page to page: the old page lifts away, the new one rises in (Chrome, Edge, Safari 18+). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 380ms var(--ease-in-calm) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 900ms var(--ease-calm) both;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+/* ------------------------------------------------------------- utilities */
 @utility shell {
   @apply mx-auto w-full max-w-(--container-site) px-(--spacing-gutter);
 }
-
 @utility eyebrow {
   @apply flex items-center gap-3 text-sm text-bronze-deep;
   &::before {
@@ -91,64 +134,478 @@
     @apply h-px w-8 bg-current;
   }
 }
-
-/* Framed card, as on the main site: hairline border that warms to bronze on hover. */
 @utility card {
-  @apply rounded-card border border-ink/10 bg-paper transition duration-500 ease-(--ease-calm);
+  @apply rounded-card border border-ink/10 bg-paper transition duration-700 ease-(--ease-calm);
   &:hover {
-    @apply border-bronze/50;
+    @apply -translate-y-1 border-bronze/50 shadow-[0_30px_60px_-30px_rgb(26_25_23/0.35)];
   }
 }
-
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition duration-300 ease-(--ease-calm) active:scale-[0.98];
+  @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-sm font-medium transition duration-500 ease-(--ease-calm) active:scale-[0.97];
+  &:hover .arrow {
+    transform: translateX(-0.3rem);
+  }
+}
+/* A light sweep across the main buttons on hover. */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(0) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine 900ms var(--ease-calm);
+}
+a:hover .arrow,
+.group:hover .arrow {
+  transform: translateX(-0.3rem);
 }
 
-/* Scroll reveal: JS adds .is-in. Without JS everything stays visible. */
+/* ---------------------------------------------------------------- header */
+.site-header {
+  transition:
+    transform 600ms var(--ease-calm),
+    background-color 500ms ease,
+    border-color 500ms ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header[data-solid] {
+  background: rgb(13 12 11 / 0.82);
+  backdrop-filter: blur(14px);
+  border-color: rgb(239 232 220 / 0.08);
+}
+.site-header[data-hidden] {
+  transform: translateY(-100%);
+}
+.nav-link {
+  @apply relative py-2 text-bone/70 transition duration-300 hover:text-bone;
+}
+.nav-link::after {
+  content: "";
+  @apply absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-bronze-light transition-transform duration-500 ease-(--ease-calm);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  @apply origin-left scale-x-100;
+}
+.nav-link[aria-current="page"] {
+  @apply text-bone;
+}
+.footer-link {
+  @apply transition hover:text-bone;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 50;
+  background: var(--color-bronze-light);
+  transform: scaleX(var(--p, 0));
+  transform-origin: right;
+}
+
+/* Mobile menu: a curtain that drops, links rise one after another. */
+.menu-bars {
+  @apply relative block h-3 w-6;
+}
+.menu-bars span {
+  @apply absolute inset-x-0 h-px bg-current transition duration-500 ease-(--ease-calm);
+}
+.menu-bars span:first-child {
+  top: 0;
+}
+.menu-bars span:last-child {
+  bottom: 0;
+}
+[aria-expanded="true"] .menu-bars span:first-child {
+  transform: translateY(5.5px) rotate(45deg);
+}
+[aria-expanded="true"] .menu-bars span:last-child {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-night);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 800ms var(--ease-calm),
+    visibility 0s 800ms;
+}
+.mobile-menu[data-open] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition: clip-path 800ms var(--ease-calm);
+}
+.menu-link {
+  @apply border-b border-bone/10 py-4 transition duration-700 ease-(--ease-calm);
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.menu-link[aria-current="page"] {
+  @apply text-bronze-light;
+}
+.mobile-menu[data-open] .menu-link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--i) * 60ms);
+}
+
+/* ------------------------------------------------------------------ hero */
+.hero-media {
+  animation: hero-zoom 2.4s var(--ease-calm) both;
+}
+.hero-glow {
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 60rem;
+  height: 60rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(176 133 89 / 0.18), transparent);
+  pointer-events: none;
+}
+.scroll-cue {
+  @apply block h-14 w-px overflow-hidden bg-bone/20;
+}
+.scroll-cue span {
+  @apply block h-1/2 w-full bg-bone;
+  animation: cue 2.4s var(--ease-calm) infinite;
+}
+
+/* ---------------------------------------------------- headline line masks */
+/* Each line slides up from behind a mask. Whole lines only: Arabic words stay joined. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em 0.12em;
+  margin-block: -0.06em -0.12em;
+}
+.line > span {
+  display: inline-block;
+}
+.lines-auto .line > span {
+  animation: line-up 1300ms var(--ease-calm) both;
+  animation-delay: calc(150ms + var(--i, 0) * 130ms);
+}
+.js [data-lines] .line > span {
+  transform: translateY(110%);
+  transition: transform 1300ms var(--ease-calm);
+  transition-delay: calc(var(--i, 0) * 130ms);
+}
+.js [data-lines].is-in .line > span {
+  transform: none;
+}
+
+/* -------------------------------------------------------- scroll reveals */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(2rem);
   transition:
-    opacity 900ms var(--ease-calm),
-    transform 900ms var(--ease-calm);
+    opacity 1100ms var(--ease-calm),
+    transform 1100ms var(--ease-calm),
+    clip-path 1400ms var(--ease-calm);
   transition-delay: var(--d, 0ms);
+}
+.js [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+/* Image wipes up from the bottom while the photo settles. */
+.js [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0 round var(--radius-card));
+}
+.js [data-reveal="clip"] .clip-img {
+  transform: scale(1.2);
+  transition: transform 1800ms var(--ease-calm);
 }
 .js [data-reveal].is-in {
   opacity: 1;
   transform: none;
+  clip-path: inset(0 0 0 0 round var(--radius-card));
+}
+.js [data-reveal].is-in .clip-img {
+  transform: none;
 }
 
-/* Floor plan: units light up when chosen. */
-.plan-unit rect,
-.plan-unit path {
+/* ------------------------------------------------------------ floor plan */
+.plan .plan-shape {
+  fill: #161411;
+  stroke: rgb(239 232 220 / 0.38);
+  stroke-width: 1.5;
   transition:
-    fill 500ms var(--ease-calm),
-    stroke 500ms var(--ease-calm);
+    fill 600ms var(--ease-calm),
+    stroke 600ms var(--ease-calm);
+}
+.plan .plan-static {
+  stroke: rgb(239 232 220 / 0.22);
+}
+.plan .plan-hatch {
+  stroke: #efe8dc;
+  stroke-opacity: 0.12;
+  stroke-width: 2;
+}
+.plan .plan-line {
+  fill: none;
+  stroke: rgb(239 232 220 / 0.3);
+  stroke-dasharray: 6 6;
+}
+.plan text {
+  text-anchor: middle;
+  pointer-events: none;
+}
+.plan .plan-letter {
+  fill: #efe8dc;
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+}
+.plan .plan-label {
+  fill: #8f887c;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 13px;
+}
+.plan .plan-street {
+  fill: #d2ae85;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 13px;
 }
 .plan-unit {
-  cursor: pointer;
   outline: none;
 }
-.plan-unit:hover rect,
-.plan-unit:hover path {
-  fill: rgb(176 133 89 / 0.16);
+.plan-unit[role="button"] {
+  cursor: pointer;
 }
-.plan-unit[aria-pressed="true"] rect,
-.plan-unit[aria-pressed="true"] path {
-  fill: rgb(176 133 89 / 0.3);
+.plan-unit[role="button"]:hover .plan-shape {
+  fill: rgb(176 133 89 / 0.18);
+}
+.plan-unit[aria-pressed="true"] .plan-shape,
+.plan-unit.is-active .plan-shape {
+  fill: rgb(176 133 89 / 0.34);
   stroke: #d2ae85;
+  stroke-width: 2;
 }
-.plan-unit:focus-visible rect,
-.plan-unit:focus-visible path {
+.plan-unit:focus-visible .plan-shape {
   stroke: #efe8dc;
   stroke-width: 3;
 }
-.unit-panel.is-swapping {
-  opacity: 0;
-  transform: translateY(0.5rem);
+/* Outlines draw themselves when the plan comes into view. */
+.js [data-draw] .plan-shape {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1800ms var(--ease-calm),
+    fill 600ms var(--ease-calm),
+    stroke 600ms var(--ease-calm);
+}
+.js [data-draw] .plan-unit:nth-of-type(2) .plan-shape {
+  transition-delay: 120ms;
+}
+.js [data-draw] .plan-unit:nth-of-type(3) .plan-shape {
+  transition-delay: 240ms;
+}
+.js [data-draw] .plan-unit:nth-of-type(4) .plan-shape {
+  transition-delay: 360ms;
+}
+.js [data-draw].is-drawn .plan-shape {
+  stroke-dashoffset: 0;
 }
 .unit-panel {
   transition:
     opacity 400ms var(--ease-calm),
     transform 400ms var(--ease-calm);
+}
+.unit-panel.is-swapping {
+  opacity: 0;
+  transform: translateY(0.6rem);
+}
+
+/* Home: unit rows. On desktop a small plan floats in beside the hovered row. */
+.unit-row {
+  position: relative;
+  transition: padding 700ms var(--ease-calm);
+}
+.unit-row::before {
+  content: "";
+  @apply absolute inset-0 -z-10 origin-bottom scale-y-0 bg-ivory-2 transition-transform duration-700 ease-(--ease-calm);
+}
+.unit-row:hover::before {
+  @apply scale-y-100;
+}
+.unit-row-plan {
+  display: none;
+}
+@media (min-width: 64rem) and (hover: hover) {
+  .unit-row:hover {
+    padding-inline: 1.5rem;
+  }
+  .unit-row-plan {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 22%;
+    width: 15rem;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: var(--color-night);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5);
+    opacity: 0;
+    transform: translateY(-40%) scale(0.9) rotate(-3deg);
+    transition:
+      opacity 500ms var(--ease-calm),
+      transform 700ms var(--ease-calm);
+    z-index: 5;
+  }
+  .unit-row:hover .unit-row-plan {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(0);
+  }
+}
+
+/* ------------------------------------------------------------- the rest */
+.steps .step {
+  @apply relative border-t border-ink/15 pt-8;
+}
+.steps .step::before {
+  content: "";
+  @apply absolute -top-px right-0 h-px w-0 bg-bronze transition-[width] duration-1000 ease-(--ease-calm);
+}
+.steps .step.is-in::before {
+  @apply w-full;
+}
+.step-num {
+  @apply font-display text-5xl font-extralight text-bronze tabular-nums;
+}
+
+.value-row {
+  @apply grid gap-2 border-b border-ink/10 py-8 transition-[padding] duration-700 ease-(--ease-calm) sm:grid-cols-[16rem_1fr] sm:gap-10;
+}
+.value-row:hover {
+  @apply sm:pr-4;
+}
+.value-row h3 {
+  @apply font-display text-2xl font-light;
+}
+.value-row p {
+  @apply text-stone-ink;
+}
+
+.faq {
+  @apply border-t border-ink/10;
+}
+.faq details {
+  @apply border-b border-ink/10;
+}
+.faq summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg transition hover:text-bronze-deep;
+}
+.faq-icon {
+  @apply relative grid size-9 shrink-0 place-items-center rounded-full border border-ink/15 transition duration-500 ease-(--ease-calm);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  @apply absolute h-px w-3 bg-current transition-transform duration-500 ease-(--ease-calm);
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+.faq details[open] .faq-icon {
+  @apply border-bronze bg-bronze text-bone;
+}
+.faq details[open] .faq-icon::after {
+  transform: rotate(0);
+}
+.faq-body {
+  @apply pb-6 text-stone-ink;
+}
+.faq details[open] .faq-body {
+  animation: rise 600ms var(--ease-calm);
+}
+
+.field {
+  @apply mt-2 h-12 w-full rounded-xl border border-bone/15 bg-night px-4 text-bone transition placeholder:text-bone/30 focus:border-bronze focus:outline-none;
+}
+.field-light {
+  @apply mt-2 h-12 w-full rounded-xl border border-ink/15 bg-ivory px-4 text-ink transition focus:border-bronze focus:outline-none;
+}
+.field-select {
+  @apply appearance-none bg-no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b08559' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: left 1rem center;
+}
+.choice {
+  @apply flex h-12 cursor-pointer items-center justify-center rounded-xl border border-bone/15 text-sm transition has-checked:border-bronze has-checked:bg-bronze/15 has-focus-visible:outline-2 has-focus-visible:outline-bronze;
+}
+.range {
+  @apply h-1.5 cursor-pointer appearance-none rounded-full;
+  background: linear-gradient(to left, var(--color-bronze) var(--fill, 50%), rgb(26 25 23 / 0.12) var(--fill, 50%));
+}
+.range::-webkit-slider-thumb {
+  @apply size-5 appearance-none rounded-full border-4 border-paper bg-bronze shadow transition hover:scale-125;
+}
+.range::-moz-range-thumb {
+  @apply size-4 rounded-full border-4 border-paper bg-bronze;
+}
+
+.contact-tile {
+  @apply flex items-center gap-4 rounded-card border border-bone/10 bg-night-2 p-5 transition duration-500 ease-(--ease-calm);
+}
+.contact-tile > :nth-child(2) {
+  @apply flex-1;
+}
+a.contact-tile:hover {
+  @apply border-bronze/50 bg-night-3;
+}
+.contact-icon {
+  @apply grid size-12 shrink-0 place-items-center rounded-full bg-bone/5 text-bronze-light transition duration-500 group-hover:bg-bronze group-hover:text-bone;
+}
+
+.map-art .map-road {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js [data-reveal] .map-art .map-road {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2400ms var(--ease-calm) 300ms;
+}
+.js [data-reveal].is-in .map-art .map-road {
+  stroke-dashoffset: 0;
+}
+.location-band .map-art {
+  transition: transform 1600ms var(--ease-calm);
+}
+.location-band:hover .map-art {
+  transform: scale(1.05);
+}
+
+.mobile-bar {
+  transition: transform 600ms var(--ease-calm);
+}
+.mobile-bar[data-hidden] {
+  transform: translateY(160%);
+}
+
+/* --------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

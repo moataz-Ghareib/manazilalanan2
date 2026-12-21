@@ -1,0 +1,29 @@
+<!--{"title":"احجز معاينة | مشروع 117، حي الروضة | منازل العنان","description":"احجز معاينة لشقتك في مشروع 117 بحي الروضة، جدة. تواصل معنا عبر واتساب أو الهاتف.","nav":"contact","path":"/contact","hero":{"crumbs":[["/project-117","الرئيسية"]],"current":"احجز معاينة","eyebrow":"الحجز والاستفسار","title":["احجز معاينتك الآن"],"text":"اترك اسمك ورقمك والشقة التي تهمك، وسنرسل لك التفاصيل وخيارات التمويل."}}-->
+<section class="bg-night pb-(--spacing-section) text-bone">
+  <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7" data-reveal>{{@bookingForm}}</div>
+    <ul class="space-y-3 lg:col-span-5" data-stagger>
+      <li><a href="{{waGeneral}}" target="_blank" rel="noopener" class="contact-tile group"><span class="contact-icon">{{@icon wa}}</span><span><span class="block text-sm text-bone/55">واتساب</span><span class="block text-lg">راسلنا مباشرة</span></span>{{@icon arrow}}</a></li>
+      <li><a href="tel:{{phone}}" class="contact-tile group"><span class="contact-icon">{{@icon phone}}</span><span><span class="block text-sm text-bone/55">اتصال</span><span class="block text-lg" dir="ltr">{{phoneDisplay}}</span></span>{{@icon arrow}}</a></li>
+      <li><a href="mailto:{{email}}" class="contact-tile group"><span class="contact-icon">{{@icon mail}}</span><span><span class="block text-sm text-bone/55">البريد</span><span class="block text-lg">{{email}}</span></span>{{@icon arrow}}</a></li>
+      <li class="contact-tile"><span class="contact-icon">{{@icon clock}}</span><span><span class="block text-sm text-bone/55">ساعات العمل</span><span class="block">{{hours}}</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-(--spacing-section)">
+  <div class="shell grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow" data-reveal>أسئلة شائعة</p>
+      <h2 class="mt-5 font-display text-display-md font-light" data-lines><span class="line"><span style="--i: 0">قبل أن تقرر</span></span></h2>
+    </div>
+    <div class="faq lg:col-span-7 lg:col-start-6" data-reveal>
+      <details name="faq"><summary>هل أحتاج إلى دفعة أولى؟<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>لا، التملك في المشروع بدون دفعة أولى.</p></div></details>
+      <details name="faq"><summary>ما أقل سعر في المشروع؟<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>الشقة الخلفية (B) بسعر 539,000 ر.س.، بمساحة 82 م² وغرفتين ودورتي مياه.</p></div></details>
+      <details name="faq"><summary>ما الفرق بين الروف وباقي الشقق؟<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>الروف 183 م² إجمالًا، منها 38 م² سطح خاص، ويضم 4 غرف و3 دورات مياه وغرفة خادمة وغرفة غسيل ومدخلين.</p></div></details>
+      <details name="faq"><summary>هل تقبلون موظفي القطاع الخاص؟<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>نعم، نقبل موظفي القطاعين الحكومي والخاص، مع برامج تمويل متنوعة من البنوك والشركات.</p></div></details>
+      <details name="faq"><summary>ما الضمانات المقدمة؟<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body"><p>ضمانات على البناء، وضمانات على أنظمة الكهرباء والسباكة.</p></div></details>
+    </div>
+  </div>
+</section>

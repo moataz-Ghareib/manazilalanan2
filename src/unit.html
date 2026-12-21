@@ -1,0 +1,84 @@
+<!-- Unit hero -->
+<section class="relative isolate overflow-hidden bg-night pt-32 pb-16 text-bone sm:pt-40 sm:pb-24">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="shell">
+    <nav aria-label="مسار الصفحة" class="flex flex-wrap items-center gap-2 text-sm text-bone/50 animate-rise">
+      <a href="{{base}}" class="transition hover:text-bone">الرئيسية</a><span aria-hidden="true">/</span>
+      <a href="{{base}}/units" class="transition hover:text-bone">الشقق</a><span aria-hidden="true">/</span>
+      <span class="text-bone/80" aria-current="page">{{name}}</span>
+    </nav>
+
+    <div class="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="flex animate-rise items-center gap-3 text-sm [animation-delay:100ms]">
+          <span class="grid h-9 min-w-9 place-items-center rounded-full border border-bronze/60 px-3 font-display text-bronze-light">{{letter}}</span>
+          <span class="rounded-full bg-bone/10 px-3 py-1 text-bone/80">{{tag}}</span>
+        </p>
+        <h1 class="lines-auto mt-6 font-display text-display-lg font-light"><span class="line"><span style="--i: 0">{{name}}</span></span></h1>
+        <p class="mt-5 max-w-xl animate-rise text-lg text-bone/70 [animation-delay:400ms]">{{summary}}</p>
+        <p class="mt-8 animate-rise font-display text-5xl font-light tabular-nums [animation-delay:550ms] sm:text-6xl"><span data-count="{{priceNum}}">{{price}}</span> <span class="text-lg text-bone/60">ر.س.</span></p>
+        <div class="mt-8 flex animate-rise flex-wrap gap-3 [animation-delay:700ms]">
+          <a href="{{wa}}" target="_blank" rel="noopener" class="btn btn-shine bg-bronze text-bone hover:bg-bronze-deep">{{@icon wa}} احجز معاينة لهذه الشقة</a>
+          <a href="#calc" class="btn border border-bone/30 text-bone hover:border-bone hover:bg-bone/10">احسب القسط</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="plan-frame rounded-card border border-bone/10 bg-night-2 p-5 sm:p-8" data-draw data-reveal="scale">{{plan}}</div>
+        <p class="mt-3 text-xs text-bone/50">موقع الشقة في مخطط توضيحي، وليس المخطط الهندسي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specs -->
+<section class="py-(--spacing-section)">
+  <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <p class="eyebrow" data-reveal>المواصفات</p>
+      <h2 class="mt-5 font-display text-display-md font-light" data-lines><span class="line"><span style="--i: 0">ما تحتويه الشقة</span></span></h2>
+      <ul class="mt-8 border-t border-ink/10" data-stagger>{{extras}}</ul>
+    </div>
+    <dl class="grid grid-cols-2 gap-px self-start overflow-hidden rounded-card border border-ink/10 bg-ink/10 lg:col-span-7" data-stagger>
+      <div class="bg-paper p-6 sm:p-8"><dt class="flex items-center gap-2 text-sm text-stone-ink">{{@icon area}} المساحة</dt><dd class="mt-4 font-display text-4xl font-light tabular-nums"><span data-count="{{areaNum}}">{{areaNum}}</span> <span class="text-base text-stone-ink">م²</span></dd><dd class="mt-1 text-sm text-stone-ink">{{areaDetail}}</dd></div>
+      <div class="bg-paper p-6 sm:p-8"><dt class="flex items-center gap-2 text-sm text-stone-ink">{{@icon bed}} الغرف</dt><dd class="mt-4 font-display text-4xl font-light tabular-nums" data-count="{{roomsNum}}">{{roomsNum}}</dd><dd class="mt-1 text-sm text-stone-ink">{{rooms}}</dd></div>
+      <div class="bg-paper p-6 sm:p-8"><dt class="flex items-center gap-2 text-sm text-stone-ink">{{@icon bath}} دورات المياه</dt><dd class="mt-4 font-display text-4xl font-light tabular-nums" data-count="{{bathsNum}}">{{bathsNum}}</dd><dd class="mt-1 text-sm text-stone-ink">{{baths}}</dd></div>
+      <div class="bg-paper p-6 sm:p-8"><dt class="flex items-center gap-2 text-sm text-stone-ink">{{@icon door}} المداخل</dt><dd class="mt-4 font-display text-2xl font-light">{{entrances}}</dd><dd class="mt-1 text-sm text-stone-ink">مطبخ أمريكي</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Calculator -->
+<section id="calc" class="bg-ivory-2 py-(--spacing-section)">
+  <div class="shell">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal>التمويل</p>
+      <h2 class="mt-5 font-display text-display-md font-light" data-lines><span class="line"><span style="--i: 0">كم سيكون قسطك الشهري؟</span></span></h2>
+    </div>
+    <div class="mt-10">{{calculator}}</div>
+  </div>
+</section>
+
+<!-- Prev / next -->
+<nav aria-label="شقق أخرى" class="border-b border-ink/10">
+  <div class="shell grid grid-cols-2">
+    <a href="{{prevUrl}}" class="group flex flex-col gap-1 border-l border-ink/10 py-10 pl-6">
+      <span class="text-sm text-stone-ink">الشقة السابقة</span>
+      <span class="font-display text-xl font-light transition group-hover:text-bronze-deep sm:text-3xl">{{prevName}}</span>
+    </a>
+    <a href="{{nextUrl}}" class="group flex flex-col items-end gap-1 py-10 pr-6 text-left">
+      <span class="text-sm text-stone-ink">الشقة التالية</span>
+      <span class="font-display text-xl font-light transition group-hover:text-bronze-deep sm:text-3xl">{{nextName}}</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Other units -->
+<section class="py-(--spacing-section)">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="font-display text-display-md font-light" data-lines><span class="line"><span style="--i: 0">شقق أخرى في المشروع</span></span></h2>
+      <a href="{{base}}/units" class="btn group border border-ink/15 text-ink hover:border-ink" data-reveal>قارن كل الشقق {{@icon arrow}}</a>
+    </div>
+    <div class="mt-10">{{others}}</div>
+  </div>
+</section>
