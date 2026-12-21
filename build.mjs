@@ -211,7 +211,7 @@ function fill(tpl, vars) {
 }
 
 const NAV = [
-  ["home", "", "الرئيسية"],
+  ["home", "/", "الرئيسية"],
   ["units", "/units", "الشقق"],
   ["financing", "/financing", "التمويل"],
   ["location", "/location", "الموقع"],
