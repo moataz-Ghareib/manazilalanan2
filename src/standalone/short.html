@@ -88,10 +88,9 @@
 
     <main id="top">
       <!-- Hero -->
-      <section class="relative isolate flex flex-col overflow-hidden bg-night text-bone sm:min-h-svh sm:justify-end">
-        <!-- Slider: the project's own photos. Phones: a clear photo on top, text below; larger screens: full background -->
-        <div class="relative h-[56svh] sm:absolute sm:inset-0 sm:-z-20 sm:h-auto">
-        <div data-slider class="absolute inset-0" aria-roledescription="carousel" aria-label="صور مشروع 117">
+      <section class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night text-bone">
+        <!-- Slider: the project's own photos and renders, from its brochure -->
+        <div data-slider class="absolute inset-0 -z-20" aria-roledescription="carousel" aria-label="صور مشروع 117">
           <figure data-slide class="hero-slide is-active" aria-roledescription="slide" aria-label="1 من 5: واجهة المشروع">
             <img src="/assets/img/p117/cover.webp" alt="مشروع 117: واجهة المشروع" class="size-full object-cover object-[50%_70%]" fetchpriority="high" />
           </figure>
@@ -108,32 +107,31 @@
             <img src="/assets/img/p117/windows.webp" alt="مشروع 117: النوافذ البانورامية" class="size-full object-cover object-center" loading="lazy" />
           </figure>
         </div>
-        <div class="absolute inset-0 bg-linear-to-t from-night via-transparent to-night/60 sm:via-night/60 sm:to-night/20"></div>
-        <div class="absolute inset-0 hidden bg-linear-to-l from-night/70 via-transparent to-transparent sm:block"></div>
-        </div>
+        <div class="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-night/20"></div>
+        <div class="absolute inset-0 -z-10 bg-linear-to-l from-night/70 via-transparent to-transparent"></div>
 
-        <div class="shell pt-2 pb-10 sm:pt-32 sm:pb-28">
-          <p class="eyebrow animate-rise text-bronze-light max-sm:hidden">مشروع 117 · حي الروضة، جدة</p>
-          <h1 class="max-w-4xl animate-rise font-display text-display-xl font-light max-sm:text-[2rem] max-sm:leading-tight sm:mt-5 [animation-delay:120ms]">
+        <div class="shell pt-28 pb-40 sm:pt-32 sm:pb-28">
+          <p class="eyebrow animate-rise text-bronze-light">مشروع 117 · حي الروضة، جدة</p>
+          <h1 class="mt-5 max-w-4xl animate-rise font-display text-display-xl font-light [animation-delay:120ms]">
             شقتك في حي الروضة،<br />بدون دفعة أولى.
           </h1>
-          <p class="mt-6 max-w-xl animate-rise text-lg text-bone/80 max-sm:hidden [animation-delay:240ms]">
-            خمسة نماذج من 82 إلى 183 م²، وضمان 15 سنة على الهيكل.
+          <p class="mt-6 max-w-xl animate-rise text-lg text-bone/80 [animation-delay:240ms]">
+            خمسة نماذج من 82 إلى 183 م²، بمدخل فندقي وسمارت هوم، وضمان 15 سنة على الهيكل الإنشائي.
           </p>
-          <div class="mt-6 flex animate-rise flex-wrap gap-3 sm:mt-9 [animation-delay:360ms]">
-            <a href="#units" class="btn bg-bronze text-bone hover:bg-bronze-deep max-sm:w-full">اختر شقتك وشاهد المخطط</a>
+          <div class="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
+            <a href="#units" class="btn bg-bronze text-bone hover:bg-bronze-deep">اختر شقتك</a>
             <a
               data-wa-general href="https://wa.me/966530970370"
               target="_blank"
               rel="noopener"
-              class="btn border border-bone/30 text-bone hover:border-bone hover:bg-bone/10 max-sm:hidden"
+              class="btn border border-bone/30 text-bone hover:border-bone hover:bg-bone/10"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>
               تواصل عبر واتساب
             </a>
           </div>
 
-          <dl class="mt-8 grid animate-rise grid-cols-3 gap-4 border-t border-bone/15 pt-5 sm:mt-14 sm:pt-6 [animation-delay:480ms] sm:max-w-2xl sm:gap-10">
+          <dl class="mt-14 grid animate-rise grid-cols-3 gap-4 border-t border-bone/15 pt-6 [animation-delay:480ms] sm:max-w-2xl sm:gap-10">
             <div>
               <dt class="text-xs text-bone/60 sm:text-sm">يبدأ من</dt>
               <dd class="mt-1 font-display text-lg font-light tabular-nums sm:text-2xl">539,000 <span class="text-sm text-bone/70">ر.س.</span></dd>
@@ -149,8 +147,8 @@
           </dl>
         </div>
 
-        <div class="absolute inset-x-0 top-[calc(56svh-3rem)] z-10 sm:top-auto sm:bottom-0">
-          <div class="shell flex items-center gap-4 sm:pb-6">
+        <div class="absolute inset-x-0 bottom-0 z-10">
+          <div class="shell flex items-center gap-4 pb-24 sm:pb-6">
             <ol class="flex flex-1 gap-2" aria-label="اختر صورة">
               <li class="flex-1"><button type="button" data-slide-to="0" class="slider-dot group block w-full pt-3 text-start" aria-label="واجهة المشروع" aria-current="true"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">واجهة المشروع</span></button></li>
               <li class="flex-1"><button type="button" data-slide-to="1" class="slider-dot group block w-full pt-3 text-start" aria-label="المبنى من الخارج"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">المبنى من الخارج</span></button></li>
@@ -158,7 +156,7 @@
               <li class="flex-1"><button type="button" data-slide-to="3" class="slider-dot group block w-full pt-3 text-start" aria-label="ممرات الشقق"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">ممرات الشقق</span></button></li>
               <li class="flex-1"><button type="button" data-slide-to="4" class="slider-dot group block w-full pt-3 text-start" aria-label="النوافذ البانورامية"><span class="slider-bar"><span></span></span><span class="mt-2 hidden text-xs text-bone/60 transition group-aria-[current=true]:text-bone sm:block">النوافذ البانورامية</span></button></li>
             </ol>
-            <div class="hidden gap-2 sm:flex">
+            <div class="flex gap-2">
               <button type="button" data-slide-prev class="grid size-10 place-items-center rounded-full border border-bone/25 text-bone/80 transition hover:border-bone hover:text-bone" aria-label="الصورة السابقة">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
               </button>
@@ -174,6 +172,26 @@
         </div>
       </section>
 
+      <!-- Intro -->
+      <section class="py-(--spacing-section)">
+        <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5" data-reveal>
+            <p class="eyebrow">عن المشروع</p>
+            <h2 class="mt-5 font-display text-display-md font-light">فرصة للتملك والاستثمار في حي الروضة بجدة</h2>
+          </div>
+          <div class="lg:col-span-6 lg:col-start-7" data-reveal style="--d: 120ms">
+            <p class="text-lg text-stone-ink">
+              مبنى سكني بمدخل فندقي وأنظمة سمارت هوم ودخول ذكي. كل دور يضم أربع شقق وغرفة خدمة مشتركة، وفي الأعلى ملحق بسطح خاص. على بُعد 7 دقائق من مستشفى الملك فيصل التخصصي ومول يو ووك.
+            </p>
+            <ul class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-ink/10 bg-ink/10 text-center sm:grid-cols-4">
+              <li class="bg-ivory px-3 py-5"><span class="block font-display text-3xl font-light tabular-nums">4</span><span class="text-sm text-stone-ink">شقق في الدور</span></li>
+              <li class="bg-ivory px-3 py-5"><span class="block font-display text-3xl font-light tabular-nums">5</span><span class="text-sm text-stone-ink">نماذج</span></li>
+              <li class="bg-ivory px-3 py-5"><span class="block font-display text-3xl font-light tabular-nums">2–4</span><span class="text-sm text-stone-ink">غرف نوم</span></li>
+              <li class="bg-ivory px-3 py-5"><span class="block font-display text-3xl font-light tabular-nums">15</span><span class="text-sm text-stone-ink">سنة ضمان الهيكل</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- Models and prices: lowest price first -->
       <section id="units" class="bg-night py-(--spacing-section) text-bone">
@@ -184,9 +202,10 @@
               <h2 class="mt-5 font-display text-display-lg font-light">خمسة نماذج، تبدأ من 539,000 ر.س.</h2>
               <p class="mt-4 text-bone/70">اختر النموذج لترى مخططه وتفاصيله.</p>
             </div>
+            <p class="text-sm text-bone/55">الأسعار بالريال السعودي.</p>
           </div>
 
-          <div data-models class="mt-8 sm:mt-10" data-reveal style="--d: 120ms">
+          <div data-models class="mt-10" data-reveal style="--d: 120ms">
             <div role="tablist" aria-label="نماذج الشقق" class="model-tabs -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:px-0">
               <button type="button" role="tab" id="tab-B" data-model-tab="B" aria-controls="model-B" aria-selected="true" class="model-tab">
                 <span class="flex items-center justify-between gap-3 text-xs"><span>نموذج <b class="font-medium" dir="ltr">B</b></span><span class="opacity-70">82 م²</span></span>
@@ -210,132 +229,239 @@
               </button>
             </div>
             <article id="model-B" role="tabpanel" aria-labelledby="tab-B" data-model-panel="B" class="model-panel mt-6 grid overflow-hidden rounded-card bg-ivory text-ink lg:grid-cols-12">
-              <figure class="relative grid place-items-center bg-white p-4 sm:p-10 lg:col-span-7">
-                <img src="/assets/img/p117/plan-b.webp" alt="مخطط نموذج B: الشقة الخلفية، 82 م²" width="733" height="715" loading="lazy" class="max-h-64 w-auto object-contain sm:max-h-[30rem]" />
-                
+              <figure class="relative grid place-items-center bg-white p-6 sm:p-10 lg:col-span-7">
+                <img src="/assets/img/p117/plan-b.webp" alt="مخطط نموذج B: الشقة الخلفية، 82 م²" width="733" height="715" loading="lazy" class="max-h-[30rem] w-auto object-contain" />
+                <figcaption class="absolute right-4 bottom-3 text-[11px] text-stone-ink/80">المخطط المعتمد للنموذج</figcaption>
               </figure>
-              <div class="flex flex-col p-5 sm:p-10 lg:col-span-5">
+              <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full border border-ink/15 px-3 py-1 text-xs">الدور المتكرر · خلفية</span><span class="rounded-full bg-bronze px-3 py-1 text-xs text-bone">الأقل سعرًا</span>
                 </div>
-                <h3 class="mt-3 font-display text-2xl font-light sm:mt-4 sm:text-3xl">نموذج <span dir="ltr">B</span> · الشقة الخلفية</h3>
-                <p class="mt-2 font-display text-4xl font-light tabular-nums text-bronze-deep sm:mt-4 sm:text-5xl">539,000 <span class="text-base text-stone-ink">ر.س.</span></p>
-                <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+                <h3 class="mt-4 font-display text-3xl font-light">نموذج <span dir="ltr">B</span> · الشقة الخلفية</h3>
+                <p class="mt-4 font-display text-4xl font-light tabular-nums text-bronze-deep sm:text-5xl">539,000 <span class="text-base text-stone-ink">ر.س.</span></p>
+                <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 text-sm">
                   <div><dt class="text-stone-ink">المساحة</dt><dd class="mt-1 text-base">82 م²</dd></div>
                   <div><dt class="text-stone-ink">الغرف</dt><dd class="mt-1 text-base">غرفتا نوم</dd></div>
                   <div><dt class="text-stone-ink">دورات المياه</dt><dd class="mt-1 text-base">2</dd></div>
                   <div><dt class="text-stone-ink">المداخل</dt><dd class="mt-1 text-base">مدخل واحد</dd></div>
                 </dl>
-                <p class="mt-6 text-sm text-stone-ink max-sm:hidden">يتكون من:</p>
-                <ul class="mt-2 flex-wrap gap-2 max-sm:hidden sm:flex"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
-                <div class="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                <p class="mt-6 text-sm text-stone-ink">يتكون من:</p>
+                <ul class="mt-2 flex flex-wrap gap-2"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
+                <div class="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                   <a data-wa-unit="B" href="#book" target="_blank" rel="noopener" class="btn flex-1 bg-night text-bone hover:bg-night-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>احجز نموذج B</a>
-                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep max-sm:hidden">اطلب التمويل</a>
+                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep">اطلب التمويل</a>
                 </div>
               </div>
             </article>
             <article id="model-A" role="tabpanel" aria-labelledby="tab-A" data-model-panel="A" class="model-panel mt-6 grid overflow-hidden rounded-card bg-ivory text-ink lg:grid-cols-12">
-              <figure class="relative grid place-items-center bg-white p-4 sm:p-10 lg:col-span-7">
-                <img src="/assets/img/p117/plan-a.webp" alt="مخطط نموذج A: الشقة الأمامية، 82 م²" width="738" height="663" loading="lazy" class="max-h-64 w-auto object-contain sm:max-h-[30rem]" />
-                
+              <figure class="relative grid place-items-center bg-white p-6 sm:p-10 lg:col-span-7">
+                <img src="/assets/img/p117/plan-a.webp" alt="مخطط نموذج A: الشقة الأمامية، 82 م²" width="738" height="663" loading="lazy" class="max-h-[30rem] w-auto object-contain" />
+                <figcaption class="absolute right-4 bottom-3 text-[11px] text-stone-ink/80">المخطط المعتمد للنموذج</figcaption>
               </figure>
-              <div class="flex flex-col p-5 sm:p-10 lg:col-span-5">
+              <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full border border-ink/15 px-3 py-1 text-xs">الدور المتكرر · أمامية</span>
                 </div>
-                <h3 class="mt-3 font-display text-2xl font-light sm:mt-4 sm:text-3xl">نموذج <span dir="ltr">A</span> · الشقة الأمامية</h3>
-                <p class="mt-2 font-display text-4xl font-light tabular-nums text-bronze-deep sm:mt-4 sm:text-5xl">549,000 <span class="text-base text-stone-ink">ر.س.</span></p>
-                <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+                <h3 class="mt-4 font-display text-3xl font-light">نموذج <span dir="ltr">A</span> · الشقة الأمامية</h3>
+                <p class="mt-4 font-display text-4xl font-light tabular-nums text-bronze-deep sm:text-5xl">549,000 <span class="text-base text-stone-ink">ر.س.</span></p>
+                <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 text-sm">
                   <div><dt class="text-stone-ink">المساحة</dt><dd class="mt-1 text-base">82 م²</dd></div>
                   <div><dt class="text-stone-ink">الغرف</dt><dd class="mt-1 text-base">غرفتا نوم</dd></div>
                   <div><dt class="text-stone-ink">دورات المياه</dt><dd class="mt-1 text-base">2</dd></div>
                   <div><dt class="text-stone-ink">المداخل</dt><dd class="mt-1 text-base">مدخل واحد</dd></div>
                 </dl>
-                <p class="mt-6 text-sm text-stone-ink max-sm:hidden">يتكون من:</p>
-                <ul class="mt-2 flex-wrap gap-2 max-sm:hidden sm:flex"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
-                <div class="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                <p class="mt-6 text-sm text-stone-ink">يتكون من:</p>
+                <ul class="mt-2 flex flex-wrap gap-2"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
+                <div class="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                   <a data-wa-unit="A" href="#book" target="_blank" rel="noopener" class="btn flex-1 bg-night text-bone hover:bg-night-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>احجز نموذج A</a>
-                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep max-sm:hidden">اطلب التمويل</a>
+                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep">اطلب التمويل</a>
                 </div>
               </div>
             </article>
             <article id="model-C" role="tabpanel" aria-labelledby="tab-C" data-model-panel="C" class="model-panel mt-6 grid overflow-hidden rounded-card bg-ivory text-ink lg:grid-cols-12">
-              <figure class="relative grid place-items-center bg-white p-4 sm:p-10 lg:col-span-7">
-                <img src="/assets/img/p117/plan-c.webp" alt="مخطط نموذج C: الشقة الأمامية الثانية، 82 م²" width="866" height="628" loading="lazy" class="max-h-64 w-auto object-contain sm:max-h-[30rem]" />
-                
+              <figure class="relative grid place-items-center bg-white p-6 sm:p-10 lg:col-span-7">
+                <img src="/assets/img/p117/plan-c.webp" alt="مخطط نموذج C: الشقة الأمامية الثانية، 82 م²" width="866" height="628" loading="lazy" class="max-h-[30rem] w-auto object-contain" />
+                <figcaption class="absolute right-4 bottom-3 text-[11px] text-stone-ink/80">المخطط المعتمد للنموذج</figcaption>
               </figure>
-              <div class="flex flex-col p-5 sm:p-10 lg:col-span-5">
+              <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full border border-ink/15 px-3 py-1 text-xs">الدور المتكرر · أمامية</span>
                 </div>
-                <h3 class="mt-3 font-display text-2xl font-light sm:mt-4 sm:text-3xl">نموذج <span dir="ltr">C</span> · الشقة الأمامية الثانية</h3>
-                <p class="mt-2 font-display text-4xl font-light tabular-nums text-bronze-deep sm:mt-4 sm:text-5xl">549,000 <span class="text-base text-stone-ink">ر.س.</span></p>
-                <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+                <h3 class="mt-4 font-display text-3xl font-light">نموذج <span dir="ltr">C</span> · الشقة الأمامية الثانية</h3>
+                <p class="mt-4 font-display text-4xl font-light tabular-nums text-bronze-deep sm:text-5xl">549,000 <span class="text-base text-stone-ink">ر.س.</span></p>
+                <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 text-sm">
                   <div><dt class="text-stone-ink">المساحة</dt><dd class="mt-1 text-base">82 م²</dd></div>
                   <div><dt class="text-stone-ink">الغرف</dt><dd class="mt-1 text-base">غرفتا نوم</dd></div>
                   <div><dt class="text-stone-ink">دورات المياه</dt><dd class="mt-1 text-base">2</dd></div>
                   <div><dt class="text-stone-ink">المداخل</dt><dd class="mt-1 text-base">مدخل واحد</dd></div>
                 </dl>
-                <p class="mt-6 text-sm text-stone-ink max-sm:hidden">يتكون من:</p>
-                <ul class="mt-2 flex-wrap gap-2 max-sm:hidden sm:flex"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة نوم رئيسية</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
-                <div class="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                <p class="mt-6 text-sm text-stone-ink">يتكون من:</p>
+                <ul class="mt-2 flex flex-wrap gap-2"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخل</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة نوم رئيسية</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">دورتا مياه</li></ul>
+                <div class="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                   <a data-wa-unit="C" href="#book" target="_blank" rel="noopener" class="btn flex-1 bg-night text-bone hover:bg-night-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>احجز نموذج C</a>
-                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep max-sm:hidden">اطلب التمويل</a>
+                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep">اطلب التمويل</a>
                 </div>
               </div>
             </article>
             <article id="model-D" role="tabpanel" aria-labelledby="tab-D" data-model-panel="D" class="model-panel mt-6 grid overflow-hidden rounded-card bg-ivory text-ink lg:grid-cols-12">
-              <figure class="relative grid place-items-center bg-white p-4 sm:p-10 lg:col-span-7">
-                <img src="/assets/img/p117/plan-d.webp" alt="مخطط نموذج D: شقة الشارعين، 106 م²" width="582" height="774" loading="lazy" class="max-h-64 w-auto object-contain sm:max-h-[30rem]" />
-                
+              <figure class="relative grid place-items-center bg-white p-6 sm:p-10 lg:col-span-7">
+                <img src="/assets/img/p117/plan-d.webp" alt="مخطط نموذج D: شقة الشارعين، 106 م²" width="582" height="774" loading="lazy" class="max-h-[30rem] w-auto object-contain" />
+                <figcaption class="absolute right-4 bottom-3 text-[11px] text-stone-ink/80">المخطط المعتمد للنموذج</figcaption>
               </figure>
-              <div class="flex flex-col p-5 sm:p-10 lg:col-span-5">
+              <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full border border-ink/15 px-3 py-1 text-xs">الدور المتكرر · على شارعين</span>
                 </div>
-                <h3 class="mt-3 font-display text-2xl font-light sm:mt-4 sm:text-3xl">نموذج <span dir="ltr">D</span> · شقة الشارعين</h3>
-                <p class="mt-2 font-display text-4xl font-light tabular-nums text-bronze-deep sm:mt-4 sm:text-5xl">669,000 <span class="text-base text-stone-ink">ر.س.</span></p>
-                <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+                <h3 class="mt-4 font-display text-3xl font-light">نموذج <span dir="ltr">D</span> · شقة الشارعين</h3>
+                <p class="mt-4 font-display text-4xl font-light tabular-nums text-bronze-deep sm:text-5xl">669,000 <span class="text-base text-stone-ink">ر.س.</span></p>
+                <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 text-sm">
                   <div><dt class="text-stone-ink">المساحة</dt><dd class="mt-1 text-base">106 م²</dd></div>
                   <div><dt class="text-stone-ink">الغرف</dt><dd class="mt-1 text-base">غرفتا نوم ومجلس</dd></div>
                   <div><dt class="text-stone-ink">دورات المياه</dt><dd class="mt-1 text-base">3</dd></div>
                   <div><dt class="text-stone-ink">المداخل</dt><dd class="mt-1 text-base">مدخلان</dd></div>
                 </dl>
-                <p class="mt-6 text-sm text-stone-ink max-sm:hidden">يتكون من:</p>
-                <ul class="mt-2 flex-wrap gap-2 max-sm:hidden sm:flex"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخلان</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مجلس</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">3 دورات مياه</li></ul>
-                <div class="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                <p class="mt-6 text-sm text-stone-ink">يتكون من:</p>
+                <ul class="mt-2 flex flex-wrap gap-2"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخلان</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مجلس</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفتا نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">3 دورات مياه</li></ul>
+                <div class="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                   <a data-wa-unit="D" href="#book" target="_blank" rel="noopener" class="btn flex-1 bg-night text-bone hover:bg-night-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>احجز نموذج D</a>
-                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep max-sm:hidden">اطلب التمويل</a>
+                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep">اطلب التمويل</a>
                 </div>
               </div>
             </article>
             <article id="model-E1" role="tabpanel" aria-labelledby="tab-E1" data-model-panel="E1" class="model-panel mt-6 grid overflow-hidden rounded-card bg-ivory text-ink lg:grid-cols-12">
-              <figure class="relative grid place-items-center bg-white p-4 sm:p-10 lg:col-span-7">
-                <img src="/assets/img/p117/plan-e1.webp" alt="مخطط نموذج E1: الملحق العلوي، 183 م²" width="441" height="743" loading="lazy" class="max-h-64 w-auto object-contain sm:max-h-[30rem]" />
-                
+              <figure class="relative grid place-items-center bg-white p-6 sm:p-10 lg:col-span-7">
+                <img src="/assets/img/p117/plan-e1.webp" alt="مخطط نموذج E1: الملحق العلوي، 183 م²" width="441" height="743" loading="lazy" class="max-h-[30rem] w-auto object-contain" />
+                <figcaption class="absolute right-4 bottom-3 text-[11px] text-stone-ink/80">المخطط المعتمد للنموذج</figcaption>
               </figure>
-              <div class="flex flex-col p-5 sm:p-10 lg:col-span-5">
+              <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full border border-ink/15 px-3 py-1 text-xs">دور الملاحق · الملحق</span><span class="rounded-full bg-bronze px-3 py-1 text-xs text-bone">الأكبر مساحة</span>
                 </div>
-                <h3 class="mt-3 font-display text-2xl font-light sm:mt-4 sm:text-3xl">نموذج <span dir="ltr">E1</span> · الملحق العلوي</h3>
-                <p class="mt-2 font-display text-4xl font-light tabular-nums text-bronze-deep sm:mt-4 sm:text-5xl">949,000 <span class="text-base text-stone-ink">ر.س.</span></p>
-                <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+                <h3 class="mt-4 font-display text-3xl font-light">نموذج <span dir="ltr">E1</span> · الملحق العلوي</h3>
+                <p class="mt-4 font-display text-4xl font-light tabular-nums text-bronze-deep sm:text-5xl">949,000 <span class="text-base text-stone-ink">ر.س.</span></p>
+                <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 text-sm">
                   <div><dt class="text-stone-ink">المساحة</dt><dd class="mt-1 text-base">183 م²<span class="block text-xs text-stone-ink">145 م² مبانٍ و38 م² سطح خاص</span></dd></div>
                   <div><dt class="text-stone-ink">الغرف</dt><dd class="mt-1 text-base">3 غرف نوم ومجلس</dd></div>
                   <div><dt class="text-stone-ink">دورات المياه</dt><dd class="mt-1 text-base">4</dd></div>
                   <div><dt class="text-stone-ink">المداخل</dt><dd class="mt-1 text-base">مدخلان</dd></div>
                 </dl>
-                <p class="mt-6 text-sm text-stone-ink max-sm:hidden">يتكون من:</p>
-                <ul class="mt-2 flex-wrap gap-2 max-sm:hidden sm:flex"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخلان</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مجلس</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">3 غرف نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">4 دورات مياه</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة خادمة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة سائق</li></ul>
-                <div class="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                <p class="mt-6 text-sm text-stone-ink">يتكون من:</p>
+                <ul class="mt-2 flex flex-wrap gap-2"><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مدخلان</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">صالة معيشة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مجلس</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">3 غرف نوم</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">مطبخ</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">4 دورات مياه</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة خادمة</li><li class="rounded-full border border-ink/12 px-3 py-1 text-xs text-stone-ink">غرفة سائق</li></ul>
+                <div class="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                   <a data-wa-unit="R" href="#book" target="_blank" rel="noopener" class="btn flex-1 bg-night text-bone hover:bg-night-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>احجز نموذج E1</a>
-                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep max-sm:hidden">اطلب التمويل</a>
+                  <a href="#book" class="btn border border-ink/15 text-ink hover:border-bronze hover:text-bronze-deep">اطلب التمويل</a>
                 </div>
               </div>
             </article>
           </div>
 
+          <p class="mt-6 flex items-start gap-3 text-sm text-bone/65" data-reveal>
+            <svg class="mt-0.5 shrink-0 text-bronze-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" /><path d="M9 21v-6h6v6" /></svg>
+            وفي كل دور غرفة خدمة مشتركة لتخزين الأدوات، أو لاستعمالها بما يناسب أسلوب معيشتكم.
+          </p>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="py-(--spacing-section)">
+        <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4" data-reveal>
+            <p class="eyebrow">مميزات المشروع</p>
+            <h2 class="mt-5 font-display text-display-md font-light">مبنى مجهّز لحياة أسهل وأكثر أمانًا</h2>
+            <p class="mt-5 text-stone-ink">من الدخول الذكي والكاميرات إلى الغاز المركزي والمصاعد، كل ما تحتاجه موجود قبل أن تسكن.</p>
+          </div>
+          <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-ink/10 bg-ink/10 sm:grid-cols-3 lg:col-span-8" data-reveal style="--d: 120ms">
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0" /><path d="M11 17.5a1.4 1.4 0 0 1 2 0" /></svg></span><span class="text-base sm:text-lg">سمارت هوم</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M10 7h4M10 10h4M10 13h4" /><circle cx="12" cy="17" r="1" /></svg></span><span class="text-base sm:text-lg">دخول ذكي</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9a8 8 0 0 1 16 0v12" /><path d="M2 21h20" /><path d="M9 21v-7h6v7" /><path d="M12 4v2" /></svg></span><span class="text-base sm:text-lg">مدخل فندقي</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" /><path d="M9 9V6h4v3" /><path d="M18 13h2a1 1 0 0 0 1-1V4" /><path d="M11 13.5c0 1.5 2 1.6 2 3a2 2 0 0 1-4 0c0-1 1-1.6 2-3Z" /></svg></span><span class="text-base sm:text-lg">غاز مركزي</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l12 4-2 5L3 12Z" /><path d="m15 11 3 1-1 3-3-1" /><path d="M6 13v4H3" /><circle cx="7.5" cy="10" r=".6" /></svg></span><span class="text-base sm:text-lg">كاميرات مراقبة</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="1.5" /><path d="M6 9h12" /><path d="M8 15c0 1.5-1 2-1 3.5M12 15c0 1.5-1 2-1 3.5M16 15c0 1.5-1 2-1 3.5" /></svg></span><span class="text-base sm:text-lg">مداخل مكيفة</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" /><path d="M12 3v18" /><path d="m8 8 1.5-1.5L11 8M13 6.5 14.5 8 16 6.5" /></svg></span><span class="text-base sm:text-lg">مصاعد أوتوماتيكية</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M12 3v18M4 12h16" /></svg></span><span class="text-base sm:text-lg">نوافذ بانورامية</span></li>
+              <li class="flex flex-col items-start gap-4 bg-ivory p-5 sm:p-7 max-sm:last:col-span-2"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3Z" /><path d="M3 10h7v11M10 3v4M14 21v-8h7M14 3v6h7" /></svg></span><span class="text-base sm:text-lg">مساحات متنوعة</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Finishes -->
+      <section id="details" class="bg-ivory-2 py-(--spacing-section)">
+        <div class="shell">
+          <div class="max-w-2xl" data-reveal>
+            <p class="eyebrow">من داخل المشروع</p>
+            <h2 class="mt-5 font-display text-display-lg font-light">تفاصيل تصنع الفرق</h2>
+            <p class="mt-4 text-stone-ink">تشطيبات مختارة بعناية تجمع بين الأناقة والمتانة والراحة في الاستخدام اليومي.</p>
+          </div>
+          <ul class="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-5" data-reveal style="--d: 120ms">
+              <li class="w-[68%] shrink-0 snap-start sm:w-auto">
+                <figure class="group relative overflow-hidden rounded-card">
+                  <img src="/assets/img/p117/entrance.webp" alt="مشروع 117: مدخل فندقي" width="1024" height="1536" loading="lazy" class="aspect-[3/4.4] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <figcaption class="absolute inset-x-3 bottom-3 rounded-full bg-ivory/92 px-4 py-2 text-center text-sm text-ink backdrop-blur">مدخل فندقي</figcaption>
+                </figure>
+              </li>
+              <li class="w-[68%] shrink-0 snap-start sm:w-auto">
+                <figure class="group relative overflow-hidden rounded-card">
+                  <img src="/assets/img/p117/corridor.webp" alt="مشروع 117: ممرات الشقق" width="1024" height="1536" loading="lazy" class="aspect-[3/4.4] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <figcaption class="absolute inset-x-3 bottom-3 rounded-full bg-ivory/92 px-4 py-2 text-center text-sm text-ink backdrop-blur">ممرات الشقق</figcaption>
+                </figure>
+              </li>
+              <li class="w-[68%] shrink-0 snap-start sm:w-auto">
+                <figure class="group relative overflow-hidden rounded-card">
+                  <img src="/assets/img/p117/door.webp" alt="مشروع 117: أبواب إلكترونية" width="1024" height="1536" loading="lazy" class="aspect-[3/4.4] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <figcaption class="absolute inset-x-3 bottom-3 rounded-full bg-ivory/92 px-4 py-2 text-center text-sm text-ink backdrop-blur">أبواب إلكترونية</figcaption>
+                </figure>
+              </li>
+              <li class="w-[68%] shrink-0 snap-start sm:w-auto">
+                <figure class="group relative overflow-hidden rounded-card">
+                  <img src="/assets/img/p117/windows.webp" alt="مشروع 117: نوافذ بانورامية" width="1024" height="1536" loading="lazy" class="aspect-[3/4.4] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <figcaption class="absolute inset-x-3 bottom-3 rounded-full bg-ivory/92 px-4 py-2 text-center text-sm text-ink backdrop-blur">نوافذ بانورامية</figcaption>
+                </figure>
+              </li>
+              <li class="w-[68%] shrink-0 snap-start sm:w-auto">
+                <figure class="group relative overflow-hidden rounded-card">
+                  <img src="/assets/img/p117/bathroom.webp" alt="مشروع 117: دورات المياه" width="1024" height="1536" loading="lazy" class="aspect-[3/4.4] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <figcaption class="absolute inset-x-3 bottom-3 rounded-full bg-ivory/92 px-4 py-2 text-center text-sm text-ink backdrop-blur">دورات المياه</figcaption>
+                </figure>
+              </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Guarantees -->
+      <section id="guarantees" class="py-(--spacing-section)">
+        <div class="shell">
+          <div class="max-w-2xl" data-reveal>
+            <p class="eyebrow">ضمانات المشروع</p>
+            <h2 class="mt-5 font-display text-display-lg font-light">اشترِ وأنت مطمئن</h2>
+          </div>
+          <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <li class="card p-6 sm:p-7" data-reveal style="--d: 0ms"><p class="font-display font-light"><span class="text-5xl tabular-nums text-bronze-deep">15</span> <span class="text-lg">سنة</span></p><p class="mt-3 text-stone-ink">على الهيكل الإنشائي</p></li>
+              <li class="card p-6 sm:p-7" data-reveal style="--d: 80ms"><p class="font-display font-light"><span class="text-5xl tabular-nums text-bronze-deep">10</span> <span class="text-lg">سنوات</span></p><p class="mt-3 text-stone-ink">تأمين على العيوب الخفية</p></li>
+              <li class="card p-6 sm:p-7" data-reveal style="--d: 160ms"><p class="font-display font-light"><span class="text-5xl tabular-nums text-bronze-deep">20</span> <span class="text-lg">سنة</span></p><p class="mt-3 text-stone-ink">على الأفياش والعلب الكهربائية</p></li>
+              <li class="card p-6 sm:p-7" data-reveal style="--d: 240ms"><p class="font-display font-light"><span class="text-5xl tabular-nums text-bronze-deep">5</span> <span class="text-lg">سنوات</span></p><p class="mt-3 text-stone-ink">على السباكة والأدوات الصحية</p></li>
+          </ul>
+          <p class="mt-4 text-xs text-stone-ink">التأمين على العيوب الخفية لدى التعاونية للتأمين.</p>
+        </div>
+      </section>
+
+      <!-- Investment returns -->
+      <section id="returns" class="relative isolate overflow-hidden bg-night py-(--spacing-section) text-bone">
+        <img src="/assets/img/p117/tower.webp" alt="" width="941" height="1672" loading="lazy" class="absolute inset-y-0 left-0 -z-10 h-full w-1/2 object-cover opacity-25 max-lg:w-full max-lg:opacity-15" />
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-transparent to-night lg:via-night/80"></div>
+        <div class="shell grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5" data-reveal>
+            <p class="eyebrow text-bronze-light">للمستثمر</p>
+            <h2 class="mt-5 font-display text-display-lg font-light">العوائد الاستثمارية</h2>
+            <p class="mt-5 text-bone/70">شقق بمساحات مطلوبة في حي مرغوب، تصلح للسكن أو للتأجير اليومي والسنوي.</p>
+          </div>
+          <div class="lg:col-span-6 lg:col-start-7" data-reveal style="--d: 120ms">
+            <p class="text-sm text-bone/60">متوسط هامش الربح</p>
+            <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10">
+              <div class="bg-night-2 p-6 sm:p-8"><dt class="text-sm text-bone/70">الإيجار اليومي</dt><dd class="mt-2 font-display text-6xl font-light tabular-nums text-bronze-light sm:text-7xl">15%</dd><dd class="mt-3 text-xs text-bone/55">عبر منصات مثل Airbnb وGathern</dd></div>
+              <div class="bg-night-2 p-6 sm:p-8"><dt class="text-sm text-bone/70">الإيجار السنوي</dt><dd class="mt-2 font-display text-6xl font-light tabular-nums sm:text-7xl">10%</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-bone/45">أرقام تقديرية للاسترشاد، وليست ضمانًا للعائد.</p>
+          </div>
         </div>
       </section>
 
@@ -345,98 +471,41 @@
           <div class="lg:col-span-6" data-reveal>
             <p class="eyebrow">تسهيلات التملك</p>
             <h2 class="mt-5 font-display text-display-lg font-light">تملّك بخطوات أسهل</h2>
-            <ul class="mt-6 divide-y divide-ink/10 border-y border-ink/10 sm:mt-10">
-              <li class="flex gap-4 py-4 sm:gap-5 sm:py-5">
+            <ul class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+              <li class="flex gap-5 py-5">
                 <span class="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-bronze text-bone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg></span>
                 <div><h3 class="text-lg font-medium">بدون دفعة أولى</h3><p class="text-stone-ink">ابدأ التملك دون مبلغ مقدم.</p></div>
               </li>
-              <li class="flex gap-4 py-4 sm:gap-5 sm:py-5">
+              <li class="flex gap-5 py-5">
                 <span class="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-bronze text-bone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg></span>
                 <div><h3 class="text-lg font-medium">القطاعان الحكومي والخاص</h3><p class="text-stone-ink">نقبل موظفي القطاع الحكومي والقطاع الخاص.</p></div>
               </li>
-              <li class="flex gap-4 py-4 sm:gap-5 sm:py-5">
+              <li class="flex gap-5 py-5">
                 <span class="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-bronze text-bone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg></span>
                 <div><h3 class="text-lg font-medium">برامج تمويل متنوعة</h3><p class="text-stone-ink">من البنوك وشركات التمويل، ونساعدك في اختيار المناسب.</p></div>
               </li>
+              <li class="flex gap-5 py-5">
+                <span class="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-bronze text-bone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg></span>
+                <div><h3 class="text-lg font-medium">ضمانات تصل إلى 20 سنة</h3><p class="text-stone-ink">على الهيكل الإنشائي والكهرباء والسباكة، مع تأمين على العيوب الخفية.</p></div>
+              </li>
             </ul>
           </div>
-          <figure class="relative max-sm:hidden lg:col-span-6" data-reveal style="--d: 120ms">
+          <figure class="relative lg:col-span-6" data-reveal style="--d: 120ms">
             <img src="/assets/img/p117/facade.webp" alt="مشروع 117: واجهة المبنى" width="1080" height="1034" loading="lazy" class="aspect-4/5 w-full rounded-card object-cover object-top sm:aspect-4/3" />
           </figure>
         </div>
       </section>
 
-      <!-- Features -->
-      <section id="features" class="py-(--spacing-section)">
-        <div class="shell grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-4" data-reveal>
-            <p class="eyebrow">مميزات المشروع</p>
-            <h2 class="mt-5 font-display text-display-md font-light">مبنى مجهّز لحياة أسهل وأكثر أمانًا</h2>
-                      </div>
-          <ul class="grid grid-cols-3 gap-px overflow-hidden rounded-card border border-ink/10 bg-ink/10 lg:col-span-8" data-reveal style="--d: 120ms">
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0" /><path d="M11 17.5a1.4 1.4 0 0 1 2 0" /></svg></span><span class="text-sm sm:text-lg">سمارت هوم</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M10 7h4M10 10h4M10 13h4" /><circle cx="12" cy="17" r="1" /></svg></span><span class="text-sm sm:text-lg">دخول ذكي</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9a8 8 0 0 1 16 0v12" /><path d="M2 21h20" /><path d="M9 21v-7h6v7" /><path d="M12 4v2" /></svg></span><span class="text-sm sm:text-lg">مدخل فندقي</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" /><path d="M9 9V6h4v3" /><path d="M18 13h2a1 1 0 0 0 1-1V4" /><path d="M11 13.5c0 1.5 2 1.6 2 3a2 2 0 0 1-4 0c0-1 1-1.6 2-3Z" /></svg></span><span class="text-sm sm:text-lg">غاز مركزي</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l12 4-2 5L3 12Z" /><path d="m15 11 3 1-1 3-3-1" /><path d="M6 13v4H3" /><circle cx="7.5" cy="10" r=".6" /></svg></span><span class="text-sm sm:text-lg">كاميرات مراقبة</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="1.5" /><path d="M6 9h12" /><path d="M8 15c0 1.5-1 2-1 3.5M12 15c0 1.5-1 2-1 3.5M16 15c0 1.5-1 2-1 3.5" /></svg></span><span class="text-sm sm:text-lg">مداخل مكيفة</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" /><path d="M12 3v18" /><path d="m8 8 1.5-1.5L11 8M13 6.5 14.5 8 16 6.5" /></svg></span><span class="text-sm sm:text-lg">مصاعد أوتوماتيكية</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M12 3v18M4 12h16" /></svg></span><span class="text-sm sm:text-lg">نوافذ بانورامية</span></li>
-              <li class="flex flex-col items-center gap-2 bg-ivory px-2 py-4 text-center sm:items-start sm:gap-4 sm:p-7 sm:text-start"><span class="text-bronze-deep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3Z" /><path d="M3 10h7v11M10 3v4M14 21v-8h7M14 3v6h7" /></svg></span><span class="text-sm sm:text-lg">مساحات متنوعة</span></li>
-          </ul>
-        </div>
-      </section>
-
-
-      <!-- Guarantees -->
-      <section id="guarantees" class="bg-ivory-2 py-(--spacing-section)">
-        <div class="shell">
-          <div class="max-w-2xl" data-reveal>
-            <p class="eyebrow">ضمانات المشروع</p>
-            <h2 class="mt-5 font-display text-display-lg font-light">اشترِ وأنت مطمئن</h2>
-          </div>
-          <ul class="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
-              <li class="card p-4 sm:p-7" data-reveal style="--d: 0ms"><p class="font-display font-light"><span class="text-4xl tabular-nums text-bronze-deep sm:text-5xl">15</span> <span class="text-lg">سنة</span></p><p class="mt-2 text-sm text-stone-ink sm:mt-3 sm:text-base">على الهيكل الإنشائي</p></li>
-              <li class="card p-4 sm:p-7" data-reveal style="--d: 80ms"><p class="font-display font-light"><span class="text-4xl tabular-nums text-bronze-deep sm:text-5xl">10</span> <span class="text-lg">سنوات</span></p><p class="mt-2 text-sm text-stone-ink sm:mt-3 sm:text-base">تأمين على العيوب الخفية</p></li>
-              <li class="card p-4 sm:p-7" data-reveal style="--d: 160ms"><p class="font-display font-light"><span class="text-4xl tabular-nums text-bronze-deep sm:text-5xl">20</span> <span class="text-lg">سنة</span></p><p class="mt-2 text-sm text-stone-ink sm:mt-3 sm:text-base">على الأفياش والعلب الكهربائية</p></li>
-              <li class="card p-4 sm:p-7" data-reveal style="--d: 240ms"><p class="font-display font-light"><span class="text-4xl tabular-nums text-bronze-deep sm:text-5xl">5</span> <span class="text-lg">سنوات</span></p><p class="mt-2 text-sm text-stone-ink sm:mt-3 sm:text-base">على السباكة والأدوات الصحية</p></li>
-          </ul>
-          <p class="mt-4 text-xs text-stone-ink">التأمين على العيوب الخفية لدى التعاونية للتأمين.</p>
-        </div>
-      </section>
-
-      <!-- Investment returns -->
-      <section id="returns" class="relative isolate overflow-hidden bg-night py-(--spacing-section) text-bone">
-        <img src="/assets/img/p117/tower.webp" alt="" width="941" height="1672" loading="lazy" class="absolute inset-y-0 left-0 -z-10 h-full w-1/2 object-cover opacity-25 max-lg:hidden" />
-        <div class="absolute inset-0 -z-10 bg-linear-to-r from-transparent to-night lg:via-night/80"></div>
-        <div class="shell grid gap-10 lg:grid-cols-12">
-          <div class="lg:col-span-5" data-reveal>
-            <p class="eyebrow text-bronze-light">للمستثمر</p>
-            <h2 class="mt-5 font-display text-display-lg font-light">العوائد الاستثمارية</h2>
-            <p class="mt-5 text-bone/70 max-sm:hidden">شقق بمساحات مطلوبة في حي مرغوب، تصلح للسكن أو للتأجير اليومي والسنوي.</p>
-          </div>
-          <div class="lg:col-span-6 lg:col-start-7" data-reveal style="--d: 120ms">
-            <p class="text-sm text-bone/60">متوسط هامش الربح</p>
-            <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10">
-              <div class="bg-night-2 p-5 sm:p-8"><dt class="text-sm text-bone/70">الإيجار اليومي</dt><dd class="mt-2 font-display text-5xl font-light tabular-nums text-bronze-light sm:text-7xl">15%</dd><dd class="mt-3 text-xs text-bone/55">عبر منصات مثل Airbnb وGathern</dd></div>
-              <div class="bg-night-2 p-5 sm:p-8"><dt class="text-sm text-bone/70">الإيجار السنوي</dt><dd class="mt-2 font-display text-5xl font-light tabular-nums sm:text-7xl">10%</dd></div>
-            </dl>
-            <p class="mt-4 text-xs text-bone/45">أرقام تقديرية للاسترشاد، وليست ضمانًا للعائد.</p>
-          </div>
-        </div>
-      </section>
-
-
       <!-- Location -->
       <section id="location" class="py-(--spacing-section)">
         <div class="shell">
           <div class="card grid overflow-hidden p-0 hover:border-ink/10 lg:grid-cols-2" data-reveal>
-            <div class="p-6 sm:p-12">
+            <div class="p-8 sm:p-12">
               <p class="eyebrow">الموقع</p>
               <h2 class="mt-5 font-display text-display-md font-light">حي الروضة، جدة</h2>
-              <p class="mt-5 max-w-md text-stone-ink max-sm:hidden">يجمع حي الروضة بين عراقة الماضي وروح الحداثة، في بيئة متجددة قريبة من المدارس والمساجد والأسواق التجارية، مع مواقف خاصة للمشروع.</p>
-              <ul class="mt-6 max-w-md border-t border-ink/10"><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">7</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مول يو ووك جدة</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">7</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مستشفى الملك فيصل التخصصي</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">9</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مول جدة بارك</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3 max-sm:hidden"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">12</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مستشفى الملك فهد العام</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3 max-sm:hidden"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">15</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مطار الملك عبدالعزيز الدولي</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3 max-sm:hidden"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">15</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">الواجهة البحرية</span></li></ul>
-              <a href="https://maps.app.goo.gl/q1rRXYwJyoV8cQ7X6" target="_blank" rel="noopener" class="btn mt-6 bg-night text-bone hover:bg-night-3 max-sm:hidden">
+              <p class="mt-5 max-w-md text-stone-ink">يجمع حي الروضة بين عراقة الماضي وروح الحداثة، في بيئة متجددة قريبة من المدارس والمساجد والأسواق التجارية، مع مواقف خاصة للمشروع.</p>
+              <ul class="mt-6 max-w-md border-t border-ink/10"><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">7</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مول يو ووك جدة</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">7</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مستشفى الملك فيصل التخصصي</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">9</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مول جدة بارك</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">12</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مستشفى الملك فهد العام</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">15</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">مطار الملك عبدالعزيز الدولي</span></li><li class="flex items-baseline gap-3 border-b border-ink/10 py-3"><span class="w-10 shrink-0 font-display text-2xl font-light tabular-nums text-bronze-deep">15</span><span class="text-xs text-stone-ink">دقائق</span><span class="ms-auto text-sm text-end">الواجهة البحرية</span></li></ul>
+              <a href="https://maps.app.goo.gl/q1rRXYwJyoV8cQ7X6" target="_blank" rel="noopener" class="btn mt-8 bg-night text-bone hover:bg-night-3">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
                 افتح الموقع في خرائط Google
               </a>
@@ -464,7 +533,7 @@
             <p class="eyebrow text-bronze-light">الحجز والاستفسار</p>
             <h2 class="mt-5 font-display text-display-lg font-light">احجز معاينتك الآن</h2>
             <p class="mt-5 text-bone/70">اترك اسمك ورقمك والشقة التي تهمك، وسنرسل لك التفاصيل وخيارات التمويل.</p>
-            <div class="mt-10 space-y-3 text-sm max-sm:hidden">
+            <div class="mt-10 space-y-3 text-sm">
               <a href="tel:+966530970370" class="flex items-center gap-3 text-bone/80 transition hover:text-bone">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
                 <span dir="ltr">+966 530 970 370</span>
@@ -525,19 +594,27 @@
           </div>
           <div class="divide-y divide-ink/10 border-y border-ink/10 lg:col-span-7 lg:col-start-6" data-reveal style="--d: 120ms">
             <details class="group py-2" name="faq">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 sm:text-lg">هل أحتاج إلى دفعة أولى؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">هل أحتاج إلى دفعة أولى؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
               <p class="pb-5 text-stone-ink">لا، التملك في المشروع بدون دفعة أولى.</p>
             </details>
             <details class="group py-2" name="faq">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 sm:text-lg">هل تقبلون موظفي القطاع الخاص؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">ما أقل سعر في المشروع؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <p class="pb-5 text-stone-ink">نموذج B بمساحة 82 م² بسعر 539,000 ر.س.، يليه النموذجان A وC بسعر 549,000 ر.س.</p>
+            </details>
+            <details class="group py-2" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">هل تقبلون موظفي القطاع الخاص؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
               <p class="pb-5 text-stone-ink">نعم، نقبل موظفي القطاعين الحكومي والخاص، مع برامج تمويل متنوعة من البنوك والشركات.</p>
             </details>
             <details class="group py-2" name="faq">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 sm:text-lg">ما الفرق بين الملحق العلوي وباقي الشقق؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">ما الضمانات المقدمة؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <p class="pb-5 text-stone-ink">15 سنة على الهيكل الإنشائي، و10 سنوات تأمين على العيوب الخفية، و20 سنة على الأفياش والعلب الكهربائية، و5 سنوات على السباكة والأدوات الصحية.</p>
+            </details>
+            <details class="group py-2" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">ما الفرق بين الملحق العلوي وباقي الشقق؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
               <p class="pb-5 text-stone-ink">الملحق (نموذج E1) 183 م² إجمالًا، منها 38 م² سطح خاص، ويضم 3 غرف نوم ومجلسًا و4 دورات مياه وغرفة خادمة وغرفة سائق ومدخلين. سعره 949,000 ر.س.</p>
             </details>
             <details class="group py-2" name="faq">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 sm:text-lg">كيف أحجز معاينة؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg">كيف أحجز معاينة؟<span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition group-open:rotate-45">+</span></summary>
               <p class="pb-5 text-stone-ink">أرسل طلبك من <a href="#book" class="text-bronze-deep underline underline-offset-4">نموذج الحجز</a> أو اتصل بنا على <span dir="ltr">+966 530 970 370</span>.</p>
             </details>
           </div>
